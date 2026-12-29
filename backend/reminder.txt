@@ -1,5 +1,5 @@
-resume :40-2, 11;13
-now its time for implement
+resume :41-2, 03:15
+
 
 		    ----- project analysis algorithm -----
 
