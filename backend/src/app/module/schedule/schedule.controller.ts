@@ -9,7 +9,8 @@ import { ScheduleService } from "./schedule.service";
 
 const createSchedule = catchAsync(async (req : Request, res : Response) => {
 
-    const schedule = await ScheduleService.createSchedule();
+    const payload = req.body;
+    const schedule = await ScheduleService.createSchedule(payload);
 
     sendReponse(res, {
 
