@@ -19,7 +19,7 @@ router.get("/", checkAuth(Role.ADMIN, Role.SUPER_ADMIN), DoctorScheduleControlle
 router.get("/:doctorId/schedule/:scheduleId", checkAuth(Role.ADMIN, Role.SUPER_ADMIN), DoctorScheduleController.getDoctorScheduleById);
 
 
-router.patch("/update-my-doctor-schedule/:id", checkAuth(Role.DOCTOR), DoctorScheduleController.updateMyDoctorSchedule);
+router.patch("/update-my-doctor-schedule", checkAuth(Role.DOCTOR), DoctorScheduleController.updateMyDoctorSchedule);
 
 
 router.delete("/delete-my-doctor-schedule/:id", checkAuth(Role.DOCTOR), DoctorScheduleController.deleteMyDoctorSchedule);

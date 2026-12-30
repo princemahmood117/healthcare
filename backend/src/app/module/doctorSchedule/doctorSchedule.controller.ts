@@ -10,9 +10,13 @@ import { DoctorScheduleService } from "./doctorSchedule.service";
 
 
 const createMyDoctorSchedule = catchAsync( async (req : Request, res : Response) => {
+
     const payload = req.body;
+
     const user = req.user;
+
     const doctorSchedule = await DoctorScheduleService.createMyDoctorSchedule(user, payload);
+
     sendReponse(res, {
         success: true,
         httpStatusCode: status.CREATED,
@@ -70,9 +74,13 @@ const getDoctorScheduleById = catchAsync(async (req: Request, res: Response) => 
 
 
 const updateMyDoctorSchedule = catchAsync( async (req : Request, res : Response) => {
+
     const payload = req.body;
+
     const user = req.user;
+
     const updatedDoctorSchedule = await DoctorScheduleService.updateMyDoctorSchedule(user, payload);
+
     sendReponse(res, {
         success: true,
         httpStatusCode: status.OK,  
