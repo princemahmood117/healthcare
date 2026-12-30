@@ -167,6 +167,7 @@ const updateSchedule = async(id : string, payload : IUpdateSchedulePayload) => {
 }
 
 
+// delete schedule
 const deleteSchedule = async(id : string) => {
 
     await prisma.schedule.delete({

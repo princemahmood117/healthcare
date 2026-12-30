@@ -236,10 +236,12 @@ export class QueryBuilder<
       // RANGE filter parsing
       // value jodi object hoy, null na hoy, array na hoy
       if (typeof value === "object" && value != null && !Array.isArray(value)) {
+
         queryWhere[key] = this.parseRangeFilter(
           value as Record<string, string | number>,
         );
 
+        
         countQueryWhere[key] = this.parseRangeFilter(
           value as Record<string, string | number>,
         );
