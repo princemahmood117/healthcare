@@ -1,9 +1,14 @@
+
+
 export interface ICreateDoctorSchedulePayload {
+
     scheduleIds : string[];
 }
 
 export interface IUpdateDoctorSchedulePayload {
-    scheduleIds :{
+
+    scheduleIds : {
+
         shouldDelete : boolean;
         id : string;
     }[]

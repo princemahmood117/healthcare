@@ -1,9 +1,13 @@
+
+
 import { Request, Response } from "express";
 import status from "http-status";
 import { IQueryParams } from "../../interfaces/query.interface";
 import { catchAsync } from "../../shared/catchAsync";
 import { sendReponse } from "../../shared/sendResponse";
 import { DoctorScheduleService } from "./doctorSchedule.service";
+
+
 
 const createMyDoctorSchedule = catchAsync( async (req : Request, res : Response) => {
     const payload = req.body;
@@ -16,6 +20,9 @@ const createMyDoctorSchedule = catchAsync( async (req : Request, res : Response)
         data: doctorSchedule
     });
 });
+
+
+
 
 const getMyDoctorSchedules = catchAsync(async (req: Request, res: Response) => {
     const user = req.user;
@@ -30,6 +37,9 @@ const getMyDoctorSchedules = catchAsync(async (req: Request, res: Response) => {
     });
 });
 
+
+
+
 const getAllDoctorSchedules = catchAsync(async (req: Request, res: Response) => {
     const query = req.query;
     const result  = await DoctorScheduleService.getAllDoctorSchedules(query as IQueryParams);
@@ -41,6 +51,8 @@ const getAllDoctorSchedules = catchAsync(async (req: Request, res: Response) => 
         meta: result.meta
     });
 });
+
+
 
 const getDoctorScheduleById = catchAsync(async (req: Request, res: Response) => {
     const doctorId = req.params.doctorId;
@@ -54,6 +66,9 @@ const getDoctorScheduleById = catchAsync(async (req: Request, res: Response) => 
     });
 });
 
+
+
+
 const updateMyDoctorSchedule = catchAsync( async (req : Request, res : Response) => {
     const payload = req.body;
     const user = req.user;
@@ -65,6 +80,9 @@ const updateMyDoctorSchedule = catchAsync( async (req : Request, res : Response)
         data: updatedDoctorSchedule
     });
 });
+
+
+
 
 const deleteMyDoctorSchedule = catchAsync(async (req: Request, res: Response) => {
     const id = req.params.id;
